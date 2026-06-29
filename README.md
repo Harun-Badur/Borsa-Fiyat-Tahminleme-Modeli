@@ -1,115 +1,115 @@
-# AI-Powered Multi-Factor Financial Forecasting Terminal
+# Yapay Zeka Destekli Çok Faktörlü Finansal Tahminleme Terminali
 
-An enterprise-grade, real-time financial analytics dashboard combining Google's **TimesFM 2.5** (Time-series Foundation Model) with **DeepSeek-V3** Chat Completions to deliver Explainable AI (XAI) stock forecasts. The system dynamically aligns macro and sector-specific indicators ( Brent Crude, SOXX Semiconductor, Lithium, and Metals indices) using dynamic covariates mapping.
-
----
-
-## 🚀 Core Features
-
-1. **Multivariate Time-Series Forecasting**: Powered by Google's TimesFM 2.5, utilizing dynamic covariates (macro indicators + sector indicators) to project asset prices 7 trading days into the future.
-2. **Dynamic Sector-Specific Covariates**: Automatic mapping of target tickers to their financial cost drivers (e.g., Brent Crude for Aviation, SOXX for Semiconductors) for localized feature scaling.
-3. **Explainable AI (XAI) Analytics**: Integrated DeepSeek-V3 model acts as a Wall Street quantitative analyst, generating Turkish rationale reports explaining the connection between TimesFM predictions and exogenous indicators.
-4. **Full-Viewport Premium UI**: A Bloomberg-style, locked layout (Single Viewport) featuring live financial metric cards (Current Price, 7-Day Target, AI Signal), custom-scrollable reports, and fully responsive Chart.js visualization.
+Google'ın **TimesFM 2.5** (Zaman Serisi Hazır Modeli) ile **DeepSeek-V3** Chat Completions modellerini bir araya getirerek Açıklanabilir Yapay Zeka (XAI) destekli hisse senedi tahminleri sunan, kurumsal düzeyde ve gerçek zamanlı bir finansal analiz terminali. Sistem; Brent Petrol, SOXX Yarı İletken, Lityum ve Metal endeksleri gibi sektörel ve makroekonomik dışsal değişkenleri dinamik dışsal değişken (dynamic covariates) haritalaması kullanarak entegre eder.
 
 ---
 
-## 📈 Financial Methodology
+## 🚀 Temel Özellikler
 
-The system dynamically incorporates both universal macro indicators and sector-specific indicators on trading days using left-joins and forward-fill (`ffill()`) gap cleaning.
+1. **Çok Değişkenli Zaman Serisi Tahmini**: Google TimesFM 2.5 ile güçlendirilmiş, dinamik dışsal değişkenleri (makro ve sektörel göstergeler) kullanarak varlık fiyatlarını 7 işlem günü sonrasına tahmin eder.
+2. **Dinamik Sektörel Dışsal Değişkenler**: Hedef hisse senetlerinin kendi finansal maliyet sürücüleriyle (örn. Havacılık için Brent Petrol, Yarı İletkenler için SOXX) otomatik olarak eşleştirilmesi ve ölçeklendirilmesi.
+3. **Açıklanabilir Yapay Zeka (XAI) Analizi**: Entegre DeepSeek-V3 modeli, bir Wall Street kantitatif analisti gibi çalışarak TimesFM tahminleri ile dışsal göstergeler arasındaki ilişkileri açıklayan kurumsal Türkçe gerekçe raporları üretir.
+4. **Tam Ekran Premium Arayüz (Full-Viewport UI)**: Canlı finansal metrik kartları (Mevcut Fiyat, 7 Günlük Hedef, Yapay Zeka Sinyali), özel kaydırılabilir raporlar ve responsive Chart.js görselleştirmesi içeren, Bloomberg tarzı kilitli bir ekran düzeni.
 
-| Ticker / Category | Asset Name | Dynamic Covariate | Financial Rationale / Purpose |
+---
+
+## 📈 Finansal Metodoloji
+
+Sistem, hem evrensel makro göstergeleri hem de sektöre özel belirteçleri işlem günleri bazında sol birleştirme (left-join) ve ileriye dönük boşluk doldurma (`ffill()`) temizleme yöntemleriyle dinamik olarak veri tabanına entegre eder.
+
+| Hisse Kodu / Kategori | Varlık Adı | Dinamik Dışsal Değişken | Finansal Gerekçe / Amaç |
 | :--- | :--- | :--- | :--- |
-| **THYAO.IS** / **PGSUS.IS** | Turkish Airlines / Pegasus | **BZ=F** (Brent Crude Oil) | Primary operational fuel cost index for aviation margins. |
-| **AAPL** / **ASELS.IS** | Apple / Aselsan | **SOXX** (PHLX Semiconductor ETF) | Chip supply-chain index, critical for hardware manufacturer margins. |
-| **TSLA** / **FROTO.IS** | Tesla / Ford Otosan | **LIT** (Global Lithium ETF) | Battery raw material cost index, driving electric vehicle valuation. |
-| **EREGL.IS** / **KRDMD.IS** | Erdemir / Kardemir | **XME** (S&P Metals & Mining ETF) | Global iron-ore, steel, and mineral indices for heavy industrial tracking. |
-| **Macro Indicator** | BIST 100 Index | **XU100.IS** | Represents local equity market momentum. |
-| **Macro Indicator** | USD / TRY Exchange Rate | **USDTRY=X** | Captures currency fluctuations and FX risk exposure. |
-| **Macro Indicator** | CBOE Volatility Index | **^VIX** | Measures global fear, tail risk, and market uncertainty. |
+| **THYAO.IS** / **PGSUS.IS** | Türk Hava Yolları / Pegasus | **BZ=F** (Brent Petrol) | Havacılık marjları için birincil operasyonel yakıt maliyeti endeksi. |
+| **AAPL** / **ASELS.IS** | Apple / Aselsan | **SOXX** (PHLX Yarı İletken ETF) | Donanım üreticisi marjları için kritik çip tedarik zinciri endeksi. |
+| **TSLA** / **FROTO.IS** | Tesla / Ford Otosan | **LIT** (Küresel Lityum ETF) | Elektrikli araç değerlemesini yönlendiren batarya ham madde maliyet endeksi. |
+| **EREGL.IS** / **KRDMD.IS** | Erdemir / Kardemir | **XME** (Metaller ve Madencilik ETF) | Ağır sanayi takibi için küresel demir cevheri, çelik ve madencilik endeksleri. |
+| **Makro Gösterge** | BIST 100 Endeksi | **XU100.IS** | Yerel hisse senedi piyasası momentumunu temsil eder. |
+| **Makro Gösterge** | Dolar / TL Kuru | **USDTRY=X** | Döviz dalgalanmalarını ve kur riski maruziyetini yakalar. |
+| **Makro Gösterge** | CBOE Volatilite Endeksi | **^VIX** | Küresel korku, kuyruk riski ve piyasa belirsizliğini ölçer. |
 
 ---
 
-## 📂 Architecture Layout
+## 📂 Mimari Yapı Şeması
 
 ```text
 Borsa Fiyat Tahmini/
 ├── backend/
 │   ├── services/
-│   │   ├── ai_service.py       # TimesFM 2.5 inference engine with dynamic covariates padding
-│   │   ├── stock_service.py    # Multi-factor yfinance merger with ffill().bfill() cleanup
-│   │   └── llm_service.py      # Async DeepSeek Chat Completion and fallback handler
-│   ├── main.py                 # FastAPI ASGI App, CORS middleware, and environment configurations
-│   ├── requirements.txt        # Backend dependencies (fastapi, timesfm, torch, jax, httpx, etc.)
-│   └── .venv/                  # Python virtual environment (ignored in git)
+│   │   ├── ai_service.py       # Dinamik dışsal değişken dolgulu TimesFM 2.5 tahmin motoru
+│   │   ├── stock_service.py    # ffill().bfill() temizlemeli çok faktörlü yfinance birleştiricisi
+│   │   └── llm_service.py      # Asenkron DeepSeek Chat Completion ve hata yakalama yönetimi
+│   ├── main.py                 # FastAPI ASGI uygulaması, CORS ayarları ve çevre yapılandırmaları
+│   ├── requirements.txt        # Backend bağımlılıkları (fastapi, timesfm, torch, jax, httpx vb.)
+│   └── .venv/                  # Python sanal ortamı (git tarafından yoksayılır)
 ├── frontend/
-│   ├── index.html              # Compact Bloomberg-style Dashboard HTML structure
-│   ├── style.css               # Locked Full-Viewport styling, neon glows, scrollbar styles
-│   └── app.js                  # Frontend client engine, state management, currency formatters
-├── .env                        # Local credentials (ignored in git)
-├── .env.example                # Shared environment variable template
-└── .gitignore                  # Git ignore definitions
+│   ├── index.html              # Kompakt Bloomberg tarzı Dashboard HTML yapısı
+│   ├── style.css               # Kilitli Full-Viewport tasarımı, neon efektleri, scrollbar stilleri
+│   └── app.js                  # Ön yüz istemci motoru, durum yönetimi, para birimi formatlayıcıları
+├── .env                        # Yerel kimlik bilgileri (git tarafından yoksayılır)
+├── .env.example                # Paylaşılan çevre değişkeni şablonu
+└── .gitignore                  # Git yoksayma tanımları
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Kurulum ve Yapılandırma
 
-Follow these steps to run the terminal locally on your workstation:
+Terminali yerel makinenizde çalıştırmak için aşağıdaki adımları takip edin:
 
-### Prerequisite Checklist
-- **Python**: Version `3.8+` (Recommended version `3.10+`)
-- **Git**: Installed for version control
+### Önkoşul Kontrol Listesi
+- **Python**: Sürüm `3.8+` (Önerilen sürüm `3.10+`)
+- **Git**: Sürüm kontrolü için kurulu olmalıdır
 
-### 1. Clone & Navigate
-Clone this repository or extract the project files to your directory:
+### 1. Proje Dizinine Geçiş
+Depoyu kopyalayın veya proje dosyalarını dizininize çıkartın:
 ```bash
 cd "Borsa Fiyat Tahmini"
 ```
 
-### 2. Configure Environment Variables
-Copy the template `.env.example` file to `.env`:
+### 2. Çevre Değişkenlerini Yapılandırın
+Şablon `.env.example` dosyasını `.env` olarak kopyalayın:
 ```bash
 cp .env.example .env
 ```
-Open the newly created `.env` file and insert your DeepSeek API Key:
+Yeni oluşturulan `.env` dosyasını açın ve DeepSeek API anahtarınızı ekleyin:
 ```env
 DEEPSEEK_API_KEY=your_actual_deepseek_api_key_here
 ```
 
-### 3. Initialize & Install Backend Dependencies
-Create a Python virtual environment and activate it:
+### 3. Sanal Ortamı Başlatın & Bağımlılıkları Yükleyin
+Bir Python sanal ortamı oluşturun ve aktif hale getirin:
 
-**On Windows (PowerShell):**
+**Windows üzerinde (PowerShell):**
 ```powershell
 python -m venv backend/.venv
 backend\.venv\Scripts\Activate.ps1
 ```
 
-**On macOS/Linux:**
+**macOS/Linux üzerinde:**
 ```bash
 python3 -m venv backend/.venv
 source backend/.venv/bin/activate
 ```
 
-Upgrade `pip` and install all required modules:
+`pip` aracını güncelleyin ve gerekli tüm modülleri yükleyin:
 ```bash
 pip install --upgrade pip
 pip install -r backend/requirements.txt
 ```
 
-### 4. Start the Application
+### 4. Uygulamayı Başlatın
 
-Start the **FastAPI Backend server** on port `8000`:
+**FastAPI Backend** sunucusunu `8000` portunda çalıştırın:
 ```bash
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a separate terminal window, serve the **Frontend Client** on port `3000`:
+Ayrı bir terminal penceresinde, **Frontend İstemcisini** `3000` portunda yayınlayın:
 ```bash
 python -m http.server 3000 --directory frontend
 ```
 
-### 5. Access the Terminal
-Open your web browser and navigate to **[http://127.0.0.1:3000](http://127.0.0.1:3000)**.
-- Input a target symbol like `THYAO.IS` (BIST aviation), `AAPL` (Nasdaq tech), or `TSLA` (Nasdaq EV) and click **Tahmin Et**.
-- Visualizations, target signals with neon indicators, and explainable DeepSeek analysis will populate instantly on a single kitted viewport.
+### 5. Terminale Erişin
+Web tarayıcınızı açın ve **[http://127.0.0.1:3000](http://127.0.0.1:3000)** adresine gidin.
+- Arama kutusuna `THYAO.IS` (BIST havacılık), `AAPL` (Nasdaq teknoloji) veya `TSLA` (Nasdaq elektrikli araç) gibi bir kod girin ve **Tahmin Et** butonuna tıklayın.
+- Tahmin grafiği, neon göstergeli sinyaller ve açıklanabilir DeepSeek analizleri tek bir ekran düzeninde anında görüntülenecektir.
