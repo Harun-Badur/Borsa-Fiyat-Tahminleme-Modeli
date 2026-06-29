@@ -1,0 +1,13 @@
+fastapi>=0.100.0
+uvicorn>=0.22.0
+yfinance>=0.2.18
+pandas>=2.0.0
+numpy>=1.24.0
+timesfm>=2.0.1
+huggingface_hub
+torch
+jax>=0.4.11
+jaxlib>=0.4.11
+scikit-learn>=1.0.0
+httpx>=0.24.0
+python-dotenv>=1.0.0

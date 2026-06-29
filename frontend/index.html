@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borsa Fiyat Tahmini | TimesFM AI</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="pulse-dot"></span>
+                <h1>Borsa Fiyat Tahmincisi</h1>
+            </div>
+            <p class="subtitle">TimesFM Yapay Zeka Modeli ile 7 Günlük Hisse Senedi Fiyat Projeksiyonu</p>
+        </header>
+
+        <main>
+            <div class="search-card">
+                <form id="forecastForm" class="search-form">
+                    <div class="input-group">
+                        <label for="tickerInput">Hisse Kodu</label>
+                        <input 
+                            type="text" 
+                            id="tickerInput" 
+                            placeholder="Örn: THYAO.IS, AAPL, MSFT" 
+                            required 
+                            autocomplete="off"
+                            autofocus
+                        >
+                    </div>
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">Tahmin Et</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Error message container -->
+            <div id="errorContainer" class="error-container hidden">
+                <div class="error-icon">⚠️</div>
+                <div class="error-message" id="errorMessage">Bir hata oluştu.</div>
+            </div>
+
+            <!-- Dashboard Wrapper -->
+            <div class="dashboard-wrapper">
+                
+                <!-- Left Panel: Metrics & Chart -->
+                <div class="left-panel">
+                    <!-- Metrics Cards Container -->
+                    <div class="metrics-container hidden" id="metricsContainer">
+                        <div class="metric-card" id="currentPriceCard">
+                            <div class="metric-icon">💵</div>
+                            <div class="metric-details">
+                                <span class="metric-label">Mevcut Fiyat</span>
+                                <h3 class="metric-value" id="currentPriceVal">-</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card" id="targetPriceCard">
+                            <div class="metric-icon">🎯</div>
+                            <div class="metric-details">
+                                <span class="metric-label">7 Günlük Hedef</span>
+                                <h3 class="metric-value" id="targetPriceVal">-</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card" id="signalCard">
+                            <div class="metric-icon">🤖</div>
+                            <div class="metric-details">
+                                <span class="metric-label">Yapay Zeka Sinyali</span>
+                                <h3 class="metric-value" id="signalVal">-</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Card -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h2 id="chartTitle">Grafik Görünümü</h2>
+                            <span id="tickerBadge" class="ticker-badge hidden">-</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="stockChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: DeepSeek AI Report -->
+                <div class="right-panel" id="aiReportPanel">
+                    <h3 class="panel-title">TimesFM Yapay Zeka Raporu</h3>
+                    <div id="aiAnalysisText" class="analysis-text">
+                        Analiz raporunu görüntülemek için yukarıdaki arama panelinden bir hisse kodu sorgulayın.
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Borsa Fiyat Tahmini AI App. Tüm hakları saklıdır. Bu uygulama yatırım tavsiyesi içermez.</p>
+        </footer>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

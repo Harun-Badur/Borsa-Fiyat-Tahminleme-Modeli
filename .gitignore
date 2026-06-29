@@ -1,0 +1,22 @@
+# Environment Variables (Contains sensitive keys)
+.env
+
+# Virtual Environment
+backend/.venv/
+.venv/
+env/
+
+# Python Cache
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Editor Settings & IDEs
+.vscode/
+.idea/
+
+# OS specific files
+.DS_Store
+Thumbs.db
